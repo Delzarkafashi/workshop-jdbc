@@ -58,4 +58,18 @@ public class BookRepositoryJdbc {
             System.out.println("Boken har lagts till.");
         }
     }
+
+    public int updateBookTitle(int bookId, String newTitle) throws SQLException {
+        String sql = "UPDATE books SET title = ? WHERE book_id = ?";
+
+        try (Connection conn = DriverManager.getConnection(url, user, password);
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+
+            pstmt.setString(1, newTitle);
+            pstmt.setInt(2, bookId);
+
+            // executeUpdate() returnerar antalet rader som matchade uppdateringen.
+            return pstmt.executeUpdate();
+        }
+    }
 }
