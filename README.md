@@ -1,12 +1,41 @@
-# Steg 3: Lägg till en bok och sök efter den
+# Steg 4: Egenkontroll av JDBC
 
 En enkel Java-workshop med PostgreSQL och JDBC:
 
 - `steg-1`: Läs alla böcker med `Statement`.
 - `steg-2`: Sök efter författare med `PreparedStatement`.
 - `steg-3`: Lägg till en bok med `INSERT` och sök sedan efter den.
+- `steg-4`: Kontrollera att workshopens läsning, insättning och resurshantering fungerar.
 
 Databasuppgifterna hämtas från `.env`, och alla databasresurser stängs med `try-with-resources`.
+
+## Egenkontroll
+
+- [ ] Kör `mvn compile`. Maven ska avsluta med `BUILD SUCCESS`.
+- [ ] Kör `SimpleJdbcReader` med **Run**. Böckerna ska visas utan felmeddelanden eller lösenordsfråga.
+- [ ] Kör `MainApp` när du vill testa att spara exempelboken. Varje körning lägger till en ny rad.
+- [ ] Kontrollera att `Boken har lagts till.` och *Domain-Driven Design av Eric Evans* visas.
+- [ ] Kör `SimpleJdbcReader` igen och kontrollera att den sparade boken finns med.
+- [ ] Kontrollera i `BookRepositoryJdbc` att SQL-frågorna använder `?`, `setString()` och `setInt()`.
+- [ ] Kontrollera att `Connection`, `Statement`/`PreparedStatement` och `ResultSet` ligger i try-with-resources.
+- [ ] Kör `git ls-files .env`. Kommandot ska inte visa någon fil; `.env.example` är mallen som delas.
+
+Ett program kan skriva ut ett fel även om processen avslutas normalt.
+Kontrollera därför både att det förväntade resultatet visas och att inga undantag skrivs ut.
+
+### Testa enbart sökningen
+
+För ett lästest utan insättning kan du tillfälligt ersätta innehållet i `main` med:
+
+```java
+BookRepositoryJdbc repo = new BookRepositoryJdbc();
+repo.findBooksByAuthor("Martin");
+repo.findBooksByAuthor("FinnsInteWorkshop999");
+repo.findBooksByAuthor("O'Reilly");
+```
+
+Den första sökningen visar matchande författare. Namnet som saknas ger bara rubriken.
+Ett namn med apostrof ska fungera utan SQL-fel, även om ingen bok matchar.
 
 ## Kom igång
 
